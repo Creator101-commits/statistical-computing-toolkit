@@ -1,0 +1,11 @@
+^experiments$
+^build$
+^results$
+^integrations$
+^reports$
+^dashboard$
+^[.]github$
+^renv[.]lock$
+^PLAN[.]md$
+^README[.]md$
+^[.]gitignore$

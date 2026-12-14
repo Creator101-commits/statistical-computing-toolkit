@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "tag": "study-06-stats",
+  "project": "statistical-computing-toolkit",
+  "start": "2026-12-13T23:48:46.173814+00:00",
+  "seed": 2718,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "machine": "x86_64",
+  "runtime": "Google Colab CPU",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "cpu": "CPU(s):                                  2\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "blas_threads": 1,
+  "source_files": {
+    "statistical-computing-toolkit/.Rbuildignore": "e19025bea276c61ed3079bee6ecb7071ce3683ad5a2361fe35e8ca1c36a60ed3",
+    "statistical-computing-toolkit/DESCRIPTION": "1aee694943f507347f43d0bc49a1ffb42f9b28dc826136439633a265ee237ed6",
+    "statistical-computing-toolkit/LICENSE": "62d1de15ca8ef5f2b34d0dada9b82b19a4c37626094fa39a3b20b75e93b1035f",
+    "statistical-computing-toolkit/NAMESPACE": "ed9f3bb9739d2d8c3467631d8f8e2ddb7452e5738ab029affa1f69f379142d17",
+    "statistical-computing-toolkit/R/advanced.R": "f22bc8e5363e7881f084416b138d7b2a7ec4225d7a1205e6f8d7734b140e225c",
+    "statistical-computing-toolkit/R/bayes.R": "f05da59ff204293632b50b491f142460f445896441744bd0b959ae4b9eb43220",
+    "statistical-computing-toolkit/R/inference.R": "3562963fd260296a9ecef9d7e65c868974abd2ee8e92a7def1be30ef430dec17",
+    "statistical-computing-toolkit/R/survival.R": "b3013d3d8a023909fe7303437d66e96dfb459099503c8d5c94c95df29aed0bb4",
+    "statistical-computing-toolkit/R/validation.R": "e6bb9a3d92299e9a853345a66dfef41430062ef81c76e00dff37e78fe356ed75",
+    "statistical-computing-toolkit/dashboard/app.R": "40f2cb2a704a81db8bdf27ed085578abe90dfc7abf082a41eec431c623595d29",
+    "statistical-computing-toolkit/experiments/advanced.R": "c1a23afa4eea6130d929f5041acc2c7ef6be20b7ca5e4df33605ad3058640dd1",
+    "statistical-computing-toolkit/experiments/dashboard_check.py": "83be05738518d24b7ec4f088372b76fd4a2477a86254c22b3a4a93b4825e9c0f",
+    "statistical-computing-toolkit/experiments/integrations.R": "526661ddb2dbf2d60a002b6e44ad0545663e9554271152d278e8e07893317538",
+    "statistical-computing-toolkit/experiments/report.R": "0bfc8459d7ffb3dbc694e463bb8cfc45467aac5170446d8111ce3a9bb4823f6f",
+    "statistical-computing-toolkit/experiments/study.R": "7a271bdcf21498631f97a34c2b4c0e0e4a32dbb4c126e13ebb657fa0c5b4f56b",
+    "statistical-computing-toolkit/man/statcraft-advanced.Rd": "002b41ec1a385b044984a33e7ddfe0e85a0ae17d7cb574faf5ccf68d32233f40",
+    "statistical-computing-toolkit/man/statcraft-bayes.Rd": "ebe7fb5e74dd0a8376a4253cd9181edf4b0e0544a9f65cd197b828ef0f4c853a",
+    "statistical-computing-toolkit/man/statcraft-inference.Rd": "79454591fe544a3647b44a8a22df2131383588d79c740cc97903ecf2768a639e",
+    "statistical-computing-toolkit/man/statcraft-survival.Rd": "fbb3667f37efc816f8fbd8aa95f7396056ecc00c03fbf9a45aebbf5184f587fa",
+    "statistical-computing-toolkit/tests/core.R": "832bf63bb6957b44e474f7b7fc2fb09c364454042a25268b48aeaea47bb4e6cd"
+  },
+  "commit": null,
+  "input_bundle": "5936e421782b8f3522d5388186231f6f2d372fe2e82afe44c21e5b893d445f02",
+  "protocol_sha256": "3a894a50f4a8a2ef8e6c2ee84e6c3f8f75f4b664cd74322b8c3fdb7b68d72f37",
+  "commands": [
+    [
+      "Rscript",
+      "-e",
+      "stopifnot(all(vapply(c('survival','boot','brms','lme4','posterior','rstan','shiny','renv'), requireNamespace, logical(1), quietly=TRUE)))"
+    ],
+    [
+      "apt-get",
+      "install",
+      "-y",
+      "--no-install-recommends",
+      "libatk1.0-0t64",
+      "libatk-bridge2.0-0t64",
+      "libxcomposite1",
+      "libatspi2.0-0t64"
+    ],
+    [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "-q",
+      "playwright"
+    ],
+    [
+      "/usr/bin/python3",
+      "-m",
+      "playwright",
+      "install",
+      "chromium",
+      "--only-shell"
+    ],
+    [
+      "R",
+      "CMD",
+      "build",
+      "."
+    ],
+    [
+      "R",
+      "CMD",
+      "check",
+      "--no-manual",
+      "statcraft_0.1.0.tar.gz"
+    ],
+    [
+      "R",
+      "CMD",
+      "INSTALL",
+      "statcraft_0.1.0.tar.gz"
+    ],
+    [
+      "Rscript",
+      "experiments/study.R",
+      "/content/study-06-stats/inputs"
+    ],
+    [
+      "/usr/bin/python3",
+      "experiments/dashboard_check.py"
+    ],
+    [
+      "Rscript",
+      "experiments/advanced.R"
+    ],
+    [
+      "Rscript",
+      "-e",
+      "renv::snapshot(packages=c('survival','boot','brms','lme4','posterior','rstan','shiny','renv'),lockfile='results/renv.lock',prompt=FALSE,force=TRUE)"
+    ]
+  ],
+  "exit_status": 0,
+  "playwright": "1.66.0",
+  "stan_makevars": "CXX = clang++\nCXXFLAGS = -O1 -g0 -fPIC\nCXX14 = clang++\nCXX14FLAGS = -O1 -g0 -fPIC\nCXX17 = clang++\nCXX17FLAGS = -O1 -g0 -fPIC\nCXX20 = clang++\nCXX20FLAGS = -O1 -g0 -fPIC\nCXX23 = clang++\nCXX23FLAGS = -O1 -g0 -fPIC\nCXX26 = clang++\nCXX26FLAGS = -O1 -g0 -fPIC\n",
+  "stan_compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "end": "2026-12-13T23:52:20.463775+00:00",
+  "wall_s": 214.29003382099995,
+  "child_high_water_kib_cumulative": 1395892,
+  "outputs": {
+    "REPORT.md": "a708d302f9215d8a2455e9dfd817c21adafbb1ed6472b07b157c31f0aed4857c",
+    "advanced_session.txt": "f5aea5f300710828a986823454122fdec8da233b86197683aeed344611b7518b",
+    "bca.csv": "c5dd90884c97b4cfd64281fa7856875c2b466b98d783d60a0b5c85031d7ac32c",
+    "calibration.csv": "8bff173d5c69d365b625f566a50d3f1313b9d9cfce0b18ddfd10dfb7a9cd6cc1",
+    "causal.csv": "f897caed25f91907ef3e70f8e8df408d56f80c071ada4daf81a82d77169f41bf",
+    "chain_diagnostics.csv": "c5b40ef91da6cda7a12b7589efe3cfb2d89b61dd2fed1df84ca9c09dfdcb5448",
+    "dashboard_desktop.png": "406be5a8893ea61009c86064021cf7506be4d3316d9ff9faecaf7e61ad623db0",
+    "dashboard_mobile.png": "8c7d5159d6fdd4b8ea953117dfd8314b59efa101fa0c77c649b48165ca0d2d16",
+    "eta.csv": "51616dfb431d26cb3f182b588881d12ae997e3ece0b7b637cb7790fbeb641e93",
+    "exponential.csv": "5cbf815a350a11208a87dca58308ed3a4e7ce2fe666c174033402fc52451e2c2",
+    "forecast_horizon.csv": "713461c4719d7aba1c6a19cb818c606a07ad029428a12c16b4e836db085948c2",
+    "forecast_series_id.csv": "75a356250326cc62fbb2a482513972b094573bdf95e5a0ee1e150783e52c9abe",
+    "groups.csv": "216d8f27e3f2b6c8be72438dffc15a6e9e50d5d39309572b29010aecb8877e2b",
+    "hierarchical_test.csv": "e59857bc82fdfa299e2315dd640fac37541cd113f952f08f1b63df59980d049d",
+    "hierarchy.png": "187f523d5b8b42b6b22c1f3d4e259f99a92f3c3417e739d8461c45a4837ccc79",
+    "hyperdraws.csv": "f83220869388fee9d2a07a742e17a9d7563dc33e80dd84abc2139a1c1683b046",
+    "input_provenance.json": "4a3450ce23440860f50ed66fa50946b00cd37b2012108c5f1e612929253b28ba",
+    "lung_summary.csv": "da14ee3a2c511ad917e57f24af172408b536c2fb69020ca751ce1ca4d4a5dd6d",
+    "multiplicity.csv": "d93ce81b5c954486de55e5478896b367f5cc1fc1e3bd0b97568cc27c48f5cdfe",
+    "numerical_fixture.json": "23b359d0660433cec60745cb1e82e28bdbe6e76cacbe2ce25b7f5957d1a5d7dd",
+    "parallel_power.csv": "824fc41b1cec0949303a133ee1db7c53d0cb14d3d18628037b7082f8da625d63",
+    "pooling.csv": "b391e91bea973d8054ce264056fa22567052fc0373567b5691b41905660e9bce",
+    "posterior_groups.csv": "8399a2cfa29beae34491f0e6df14134e73483f19682d33180264740f0c682676",
+    "posterior_predictive.csv": "e2a15db09e363671170e2440fac39562d2c5ee33dd5cae4eb178bcfc66c68d54",
+    "predictive.csv": "9cb6731918be47be1d38ae1d04fc0af7bbe114372b90928fe8f5b0720400fdaa",
+    "proportional_hazards.csv": "a69a1320d4a996ac808d2cccc7af787d0c903cc07a960ad4bfb58b26c26a2906",
+    "renv.lock": "c831dc099ce032711c1122b180b208d5c434f1fb7080aa65c3bbab0d6d174b71",
+    "repetitions.csv.gz": "d7e7fbfdfdf2f77ac208ad68059a61f1bf56ba862600cf0907b0ca18c3d14463",
+    "run.log": "077d55becca748c6d3df7da562daa9e32afbb3d1b1996ba4c628abffc679343c",
+    "sample_size.csv": "125b01983d348f4a3d282d0f07687e73b09fd92b2f6d0d56b2aa44939a8f1cc1",
+    "sample_size_confirmation.csv": "73b7b5a1c904eb11ea888097fd0486022895842a85306e16c06b965bd4dd5fb9",
+    "sampler.csv": "aa0e8fe5c8d05d51d8ec0093a84765aae4c5820a5b6332b3bd9074f1103d0dfa",
+    "session.txt": "560cc3d822f8ce18803773e15ae8ff9eef0de0b2f92cb32f3f01dc2b76c47501",
+    "studies.png": "82d2ebab3ad66e3bb5dc43e2e41322900e64893bfe9b193fab355d9f9e84b466",
+    "survival.csv": "1bc0bd15eb5beb60515534757cb29609e7f4bb373e25028ab59c30d6faddcb15",
+    "weibull.csv": "166fe8e3e9ae367f0d24a71f6748565cb4b6f7c3b06829f0e25cad32dfc54f17"
+  }
+}

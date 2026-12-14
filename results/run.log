@@ -1,0 +1,260 @@
+$ Rscript -e stopifnot(all(vapply(c('survival','boot','brms','lme4','posterior','rstan','shiny','renv'), requireNamespace, logical(1), quietly=TRUE)))
+$ apt-get install -y --no-install-recommends libatk1.0-0t64 libatk-bridge2.0-0t64 libxcomposite1 libatspi2.0-0t64
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+libxcomposite1 is already the newest version (1:0.4.5-1build3).
+libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+0 upgraded, 0 newly installed, 0 to remove and 37 not upgraded.
+$ /usr/bin/python3 -m pip install -q playwright
+$ /usr/bin/python3 -m playwright install chromium --only-shell
+$ R CMD build .
+* checking for file ‘./DESCRIPTION’ ... OK
+* preparing ‘statcraft’:
+* checking DESCRIPTION meta-information ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘statcraft_0.1.0.tar.gz’
+
+$ R CMD check --no-manual statcraft_0.1.0.tar.gz
+* using log directory ‘/content/study-06-stats/statistical-computing-toolkit/statcraft.Rcheck’
+* using R version 4.6.2 (2026-10-29)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    x86_64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+    GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+* running under: Ubuntu 24.04.5 LTS
+* using session charset: UTF-8
+* current time: 2026-12-13 23:49:05 UTC
+* using option ‘--no-manual’
+* checking for file ‘statcraft/DESCRIPTION’ ... OK
+* checking extension type ... Package
+* this is package ‘statcraft’ version ‘0.1.0’
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking whether package ‘statcraft’ can be installed ... OK
+* checking installed package size ... OK
+* checking package directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking loading without being on the library search path ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... OK
+* checking Rd files ... OK
+* checking Rd metadata ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking examples ... OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ...
+  Running ‘core.R’
+ OK
+* DONE
+
+Status: OK
+
+$ R CMD INSTALL statcraft_0.1.0.tar.gz
+* installing to library ‘/usr/local/lib/R/site-library’
+* installing *source* package ‘statcraft’ ...
+** this is package ‘statcraft’ version ‘0.1.0’
+** using staged installation
+** R
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (statcraft)
+$ Rscript experiments/study.R /content/study-06-stats/inputs
+R comparison, calibration and survival checks passed
+$ /usr/bin/python3 experiments/dashboard_check.py
+Loading required package: shiny
+
+Listening on http://127.0.0.1:32923
+Shiny coverage 9 exported rows
+Shiny survival 139 exported rows
+Shiny shrinkage 600 exported rows
+Shiny power 5 exported rows
+Shiny desktop, mobile, study selection and CSV downloads passed
+$ Rscript experiments/advanced.R
+Loading required package: Rcpp
+Loading 'brms' package (version 2.24.1). Useful instructions
+can be found by typing help('brms'). A more detailed introduction
+to the package is available through vignette('brms_overview').
+
+Attaching package: ‘brms’
+
+The following object is masked from ‘package:stats’:
+
+    ar
+
+This is posterior version 1.8.1
+
+Attaching package: ‘posterior’
+
+The following objects are masked from ‘package:stats’:
+
+    mad, sd, var
+
+The following objects are masked from ‘package:base’:
+
+    %in%, match
+
+Loading required package: Matrix
+
+Attaching package: ‘lme4’
+
+The following object is masked from ‘package:brms’:
+
+    ngrps
+
+Compiling Stan program...
+Start sampling
+BCa, independent streams, REML, Stan diagnostics and predictive comparisons passed
+$ Rscript -e renv::snapshot(packages=c('survival','boot','brms','lme4','posterior','rstan','shiny','renv'),lockfile='results/renv.lock',prompt=FALSE,force=TRUE)
+The following package(s) will be updated in the lockfile:
+
+# CRAN -----------------------------------------------------------------------
+- backports        [* -> 1.5.1]
+- base64enc        [* -> 0.1-6]
+- bayesplot        [* -> 1.17.0]
+- BH               [* -> 1.90.0-1]
+- bridgesampling   [* -> 1.2-1]
+- brms             [* -> 2.24.1]
+- Brobdingnag      [* -> 1.3-1]
+- bslib            [* -> 0.12.0]
+- callr            [* -> 3.8.0]
+- checkmate        [* -> 2.3.4]
+- cli              [* -> 3.6.6]
+- cpp11            [* -> 0.5.5]
+- digest           [* -> 0.6.39]
+- distributional   [* -> 0.9.0]
+- dplyr            [* -> 1.2.1]
+- fs               [* -> 2.1.0]
+- future           [* -> 1.83.0]
+- future.apply     [* -> 1.21.0]
+- ggplot2          [* -> 4.0.5]
+- globals          [* -> 0.20.0]
+- glue             [* -> 1.8.1]
+- gridExtra        [* -> 2.3.1]
+- htmltools        [* -> 0.5.9]
+- httpuv           [* -> 1.6.17]
+- isoband          [* -> 0.3.0]
+- jquerylib        [* -> 0.1.4]
+- later            [* -> 1.4.8]
+- lattice          [* -> 0.23-1]
+- lifecycle        [* -> 1.0.5]
+- listenv          [* -> 1.1.0]
+- lme4             [* -> 2.1-0]
+- loo              [* -> 2.10.1]
+- magrittr         [* -> 2.0.5]
+- MASS             [* -> 7.3-66]
+- Matrix           [* -> 1.7-7]
+- mgcv             [* -> 1.9-5]
+- mvtnorm          [* -> 1.5-0]
+- nleqslv          [* -> 3.4.0]
+- nlme             [* -> 3.1-172]
+- numDeriv         [* -> 2016.8-1.1]
+- otel             [* -> 0.3.0]
+- parallelly       [* -> 1.50.0]
+- pkgconfig        [* -> 2.0.3]
+- posterior        [* -> 1.8.1]
+- processx         [* -> 3.10.0]
+- ps               [* -> 1.9.3]
+- purrr            [* -> 1.2.2]
+- QuickJSR         [* -> 1.11.0]
+- rappdirs         [* -> 0.3.4]
+- rbibutils        [* -> 2.4.1]
+- Rcpp             [* -> 1.1.2]
+- RcppEigen        [* -> 0.5.0.1-1]
+- RcppParallel     [* -> 6.2.1]
+- Rdpack           [* -> 2.6.6]
+- reformulas       [* -> 0.4.4]
+- renv             [* -> 1.3.1]
+- rlang            [* -> 1.3.0]
+- rstan            [* -> 2.39.1]
+- rstantools       [* -> 2.7.1]
+- S7               [* -> 1.0.1]
+- sass             [* -> 0.5.0]
+- shiny            [* -> 1.15.0]
+- sourcetools      [* -> 0.1.7-2]
+- StanHeaders      [* -> 2.39.2]
+- stringi          [* -> 1.8.9]
+- survival         [* -> 3.8-13]
+- tibble           [* -> 3.3.1]
+- tidyr            [* -> 1.3.2]
+- vctrs            [* -> 0.7.3]
+- viridisLite      [* -> 0.4.3]
+- watcher          [* -> 0.2.3]
+- withr            [* -> 3.0.3]
+- xtable           [* -> 1.8-4]
+
+# RSPM -----------------------------------------------------------------------
+- abind            [* -> 1.4-8]
+- boot             [* -> 1.3-32]
+- cachem           [* -> 1.1.0]
+- coda             [* -> 0.19-4.1]
+- codetools        [* -> 0.2-20]
+- commonmark       [* -> 2.0.0]
+- desc             [* -> 1.4.3]
+- farver           [* -> 2.1.2]
+- fastmap          [* -> 1.2.0]
+- fontawesome      [* -> 0.5.3]
+- generics         [* -> 0.1.4]
+- ggdist           [* -> 3.3.3]
+- ggridges         [* -> 0.5.7]
+- gtable           [* -> 0.3.6]
+- inline           [* -> 0.3.21]
+- jsonlite         [* -> 2.0.0]
+- labeling         [* -> 0.4.3]
+- matrixStats      [* -> 1.5.0]
+- memoise          [* -> 2.0.1]
+- mime             [* -> 0.13]
+- minqa            [* -> 1.2.8]
+- nloptr           [* -> 2.2.1]
+- pillar           [* -> 1.11.1]
+- pkgbuild         [* -> 1.4.8]
+- plyr             [* -> 1.8.9]
+- promises         [* -> 1.5.0]
+- quadprog         [* -> 1.5-8]
+- R6               [* -> 2.6.1]
+- RColorBrewer     [* -> 1.1-3]
+- reshape2         [* -> 1.4.5]
+- scales           [* -> 1.4.0]
+- stringr          [* -> 1.6.0]
+- tensorA          [* -> 0.36.2.1]
+- tidyselect       [* -> 1.2.1]
+- utf8             [* -> 1.2.6]
+
+The version of R recorded in the lockfile will be updated:
+- R                [* -> 4.6.2]
+
+- Lockfile written to "results/renv.lock".

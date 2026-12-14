@@ -1,0 +1,8 @@
+"method","cohort","groups","rmse","coverage","width"
+"complete","seen",64,1.30679551135721,NA,NA
+"unpooled","seen",64,1.16024876846756,NA,NA
+"lme4_REML","seen",64,1.13491039224716,NA,NA
+"brms","seen",64,1.13522602425434,0.9375,4.17761242488882
+"complete","new",64,1.13931687499896,NA,NA
+"lme4_REML","new",64,1.1419708069469,NA,NA
+"brms","new",64,1.14123951185038,0.96875,4.95599721313428

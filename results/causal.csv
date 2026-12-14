@@ -1,0 +1,2 @@
+"total","observed","treated","risk_difference","lower","upper","mean_estimated_effect"
+50000,50000,42550,0.00146483805077327,0.000303363190709756,0.00262631291083679,0.00093706980820899

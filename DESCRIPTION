@@ -1,0 +1,12 @@
+Package: statcraft
+Type: Package
+Title: Compact Statistical Computing Toolkit
+Version: 0.1.0
+Authors@R: person("Sreeharsha", "Kannegundla", role = c("aut", "cre"),
+    email = "203476640+Creator101-commits@users.noreply.github.com")
+Description: Base R implementations of common inference, survival, and
+    conjugate Bayesian calculations for small, transparent analyses.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.6.0)
+Imports: stats
