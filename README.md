@@ -23,9 +23,16 @@ The [simulation study](results/calibration.csv) ran **35,000** tests across 35 s
 Requires R 3.6 or newer. The optional Shiny web app explores the saved study results without re-running models.
 
 ```sh
+# Install straight from GitHub in R
+Rscript -e 'remotes::install_github("Creator101-commits/statistical-computing-toolkit")'
+
+# Or run from a local clone
 R CMD INSTALL .
 Rscript tests/core.R
 Rscript -e 'shiny::runApp("dashboard")'  # Optional: requires shiny
+
+# Or launch the prebuilt package + dashboard via Docker (GitHub Packages)
+docker run -p 3838:3838 ghcr.io/creator101-commits/statcraft:latest
 ```
 
 [Full report](results/REPORT.md) | [Dashboard preview](results/dashboard_desktop.png) | [Run manifest](results/run_manifest.json)
