@@ -1,33 +1,31 @@
 # Statistical Computing Toolkit
 
-`statcraft` is an R package for hypothesis tests, bootstrap intervals, Kaplan-Meier survival curves and Bayesian partial pooling. The core package uses only base R and `stats`.
+`statcraft` is a lightweight R package for checking whether differences in data are real or just luck. It covers group-comparison tests, bootstrap confidence ranges, survival curves, and sharing strength across small groups (partial pooling).
+
+The core package uses only built-in R (`base` and `stats`) with no extra dependencies.
+
+![Power, coverage, survival, and partial pooling charts](results/studies.png)
 
 ## Benchmarks
 
-The [simulation study](results/calibration.csv) ran 35,000 trials across 35 designs. The table shows two balanced Gaussian designs, each tested with a two-sided Welch test at the 5% level and 1,000 trials per condition.
+The [simulation study](results/calibration.csv) ran **35,000** tests across 35 setups (1,000 repeats each, two-sided Welch test at a 5% cutoff):
 
-| Observations per group | False positive rate | Power for a 0.4 SD effect |
+| Samples per group | False alarms (when no real difference) | Chance of spotting a real 0.4 SD difference |
 | ---: | ---: | ---: |
 | 24 | 4.5% | 27.3% |
 | 96 | 4.5% | **80.1%** |
 
-With 96 observations per group, the test detected the simulated shift about four times in five. In a separate study, [partial pooling](results/pooling.csv) reduced prediction RMSE from 1.096 to 1.009 by shrinking noisy group means toward the population mean.
+- **Sample size matters:** Both setups kept false alarms near the target 5%, but jumping from 24 to 96 samples per group raised the chance of catching a real effect from about 1-in-4 to 4-in-5.
+- **Sharing info across small groups:** In a separate [pooling study](results/pooling.csv), shrinking noisy small-group averages toward the overall average lowered prediction error (RMSE) from **1.096** to **1.009**.
 
-<details>
-<summary>View power, coverage, survival and shrinkage charts</summary>
+## Run it
 
-![Welch power, interval coverage, Kaplan-Meier survival and partial pooling](results/studies.png)
-
-</details>
-
-## Explore the studies
-
-Run from the project root with R 3.6 or newer. The optional Shiny dashboard reads saved results without refitting models.
+Requires R 3.6 or newer. The optional Shiny web app explores the saved study results without re-running models.
 
 ```sh
 R CMD INSTALL .
 Rscript tests/core.R
-Rscript -e 'shiny::runApp("dashboard")'  # Requires shiny
+Rscript -e 'shiny::runApp("dashboard")'  # Optional: requires shiny
 ```
 
 [Full report](results/REPORT.md) | [Dashboard preview](results/dashboard_desktop.png) | [Run manifest](results/run_manifest.json)
